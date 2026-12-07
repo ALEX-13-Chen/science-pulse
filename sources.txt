@@ -1,0 +1,252 @@
+# ============================================================
+#  SCIENCE PULSE - SOURCE LIST   (edit me, then re-run)
+#  One source per line:   Name | RSS URL | field | type
+#  - field (optional): astro space particle condensed quantum physics chem materials
+#                      bio neuro med earth climate energy robot ai computing math
+#  - type  (optional): news (default) | journal | preprint
+#  - tier  (optional, journals only): 3 = flagship, 2 = strong, 1 = other (default). Tier raises a paper's ranking.
+#  - lines starting with # are ignored. Names must be unique.
+#  Each type is its own stream in the dashboard (News / Research / Preprints) with separate rankings.
+#  Test your list any time with CHECK_SOURCES.bat
+# ============================================================
+
+# ---------- GENERAL SCIENCE: NEWS ----------
+Science News (AAAS) | https://www.science.org/rss/news_current.xml
+Science News | https://www.sciencenews.org/feed
+Scientific American | http://rss.sciam.com/ScientificAmerican-Global
+ScienceDaily Top | https://www.sciencedaily.com/rss/top/science.xml
+Phys.org | https://phys.org/rss-feed/
+MIT News | https://news.mit.edu/rss/research
+Quanta | https://api.quantamagazine.org/feed/
+New Scientist | https://www.newscientist.com/feed/home/
+Live Science | https://www.livescience.com/feeds/all
+# [disabled: 404/403/SSL] EurekAlert | https://www.eurekalert.org/rss.xml
+Ars Technica Science | https://feeds.arstechnica.com/arstechnica/science
+Guardian Science | https://www.theguardian.com/science/rss
+BBC Science | https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
+NPR Science | https://feeds.npr.org/1007/rss.xml
+NYT Science | https://rss.nytimes.com/services/xml/rss/nyt/Science.xml
+Wired Science | https://www.wired.com/feed/category/science/latest/rss
+Popular Science | https://www.popsci.com/feed/
+ScienceAlert | https://www.sciencealert.com/feed
+# [disabled: 404/403/SSL] The Conversation | https://theconversation.com/us/science/articles.atom
+Smithsonian Science | https://www.smithsonianmag.com/rss/science-nature/
+Knowable Magazine | https://knowablemagazine.org/rss
+Undark | https://undark.org/feed/
+Futurism | https://futurism.com/feed
+
+# ---------- GENERAL SCIENCE: JOURNALS ----------
+Nature | https://www.nature.com/nature.rss |  | journal | 3
+Science (journal) | https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science |  | journal | 3
+Science Advances | https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=sciadv |  | journal | 2
+PNAS | https://www.pnas.org/action/showFeed?type=etoc&feed=rss&jc=PNAS |  | journal | 2
+Nature Communications | https://www.nature.com/ncomms.rss |  | journal | 2
+Scientific Reports | https://www.nature.com/srep.rss |  | journal | 1
+PLOS ONE | https://journals.plos.org/plosone/feed/atom |  | journal | 1
+
+# ---------- PHYSICS (general) ----------
+Communications Physics | https://www.nature.com/commsphys.rss | physics | journal | 1
+Physics World | https://physicsworld.com/feed/ | physics
+APS Physics Magazine | https://feeds.aps.org/rss/recent/physics.xml | physics
+Phys.org Physics | https://phys.org/rss-feed/physics-news/ | physics
+ScienceDaily Physics | https://www.sciencedaily.com/rss/matter_energy/physics.xml | physics
+Nature Physics | https://www.nature.com/nphys.rss | physics | journal | 2
+Nature Photonics | https://www.nature.com/nphoton.rss | physics | journal | 2
+Nature Reviews Physics | https://www.nature.com/natrevphys.rss | physics | journal | 3
+Physical Review Letters | https://feeds.aps.org/rss/recent/prl.xml | physics | journal | 3
+Physical Review X | https://feeds.aps.org/rss/recent/prx.xml | physics | journal | 2
+Physical Review Research | https://feeds.aps.org/rss/recent/prresearch.xml | physics | journal | 2
+Physical Review Applied | https://feeds.aps.org/rss/recent/prapplied.xml | physics | journal | 2
+Reviews of Modern Physics | https://feeds.aps.org/rss/recent/rmp.xml | physics | journal | 3
+arXiv physics.optics | https://rss.arxiv.org/rss/physics.optics | physics | preprint
+arXiv physics.app-ph | https://rss.arxiv.org/rss/physics.app-ph | physics | preprint
+
+# ---------- ASTRONOMY & COSMOLOGY ----------
+ScienceDaily Astronomy | https://www.sciencedaily.com/rss/space_time/astronomy.xml | astro
+ScienceDaily Cosmology | https://www.sciencedaily.com/rss/space_time/cosmology.xml | astro
+Universe Today | https://www.universetoday.com/feed | astro
+Sky & Telescope | https://skyandtelescope.org/feed/ | astro
+EarthSky | https://earthsky.org/feed/ | astro
+Nature Astronomy | https://www.nature.com/natastron.rss | astro | journal | 2
+arXiv astro-ph.CO (cosmology) | https://rss.arxiv.org/rss/astro-ph.CO | astro | preprint
+arXiv astro-ph.GA (galaxies) | https://rss.arxiv.org/rss/astro-ph.GA | astro | preprint
+arXiv astro-ph.HE (high energy) | https://rss.arxiv.org/rss/astro-ph.HE | astro | preprint
+arXiv astro-ph.SR (stars) | https://rss.arxiv.org/rss/astro-ph.SR | astro | preprint
+arXiv astro-ph.EP (exoplanets) | https://rss.arxiv.org/rss/astro-ph.EP | astro | preprint
+arXiv gr-qc (gravity) | https://rss.arxiv.org/rss/gr-qc | astro | preprint
+
+# ---------- SPACE & SPACEFLIGHT ----------
+NASA | https://www.nasa.gov/news-release/feed/ | space
+# [disabled: empty feed] NASA Science | https://science.nasa.gov/feed/ | space
+NASA JPL | https://www.jpl.nasa.gov/feeds/news | space
+# [disabled: 404/403/SSL] ESA | https://www.esa.int/rssfeed/Our_Activities/Space_Science | space
+Space.com | https://www.space.com/feeds/all | space
+SpaceNews | https://spacenews.com/feed/ | space
+Spaceflight Now | https://spaceflightnow.com/feed/ | space
+NASASpaceflight | https://www.nasaspaceflight.com/feed/ | space
+Planetary Society | https://www.planetary.org/rss/articles | space
+Phys.org Space | https://phys.org/rss-feed/space-news/ | space
+ScienceDaily Space & Time | https://www.sciencedaily.com/rss/space_time.xml | space
+
+# ---------- PARTICLE & NUCLEAR PHYSICS ----------
+# [disabled: 404/403/SSL] CERN News | https://home.cern/api/news/news/feed.rss | particle
+Symmetry Magazine | https://www.symmetrymagazine.org/feed | particle
+Fermilab News | https://news.fnal.gov/feed/ | particle
+Physical Review D | https://feeds.aps.org/rss/recent/prd.xml | particle | journal | 2
+arXiv hep-ph | https://rss.arxiv.org/rss/hep-ph | particle | preprint
+arXiv hep-th | https://rss.arxiv.org/rss/hep-th | particle | preprint
+arXiv hep-ex | https://rss.arxiv.org/rss/hep-ex | particle | preprint
+arXiv nucl-th | https://rss.arxiv.org/rss/nucl-th | particle | preprint
+arXiv nucl-ex | https://rss.arxiv.org/rss/nucl-ex | particle | preprint
+
+# ---------- CONDENSED MATTER ----------
+Phys.org Condensed Matter | https://phys.org/rss-feed/physics-news/condensed-matter/ | condensed
+Physical Review B | https://feeds.aps.org/rss/recent/prb.xml | condensed | journal | 2
+Physical Review Materials | https://feeds.aps.org/rss/recent/prmaterials.xml | condensed | journal | 2
+arXiv cond-mat.str-el (correlated) | https://rss.arxiv.org/rss/cond-mat.str-el | condensed | preprint
+arXiv cond-mat.supr-con | https://rss.arxiv.org/rss/cond-mat.supr-con | condensed | preprint
+arXiv cond-mat.mes-hall | https://rss.arxiv.org/rss/cond-mat.mes-hall | condensed | preprint
+arXiv cond-mat.mtrl-sci | https://rss.arxiv.org/rss/cond-mat.mtrl-sci | materials | preprint
+arXiv cond-mat.soft | https://rss.arxiv.org/rss/cond-mat.soft | condensed | preprint
+arXiv cond-mat.quant-gas | https://rss.arxiv.org/rss/cond-mat.quant-gas | condensed | preprint
+
+# ---------- QUANTUM ----------
+Phys.org Quantum Physics | https://phys.org/rss-feed/physics-news/quantum-physics/ | quantum
+ScienceDaily Quantum Physics | https://www.sciencedaily.com/rss/matter_energy/quantum_physics.xml | quantum
+PRX Quantum | https://feeds.aps.org/rss/recent/prxquantum.xml | quantum | journal | 2
+Physical Review A | https://feeds.aps.org/rss/recent/pra.xml | quantum | journal | 2
+arXiv quant-ph | https://rss.arxiv.org/rss/quant-ph | quantum | preprint
+
+# ---------- CHEMISTRY ----------
+Nature Catalysis | https://www.nature.com/natcatal.rss | chem | journal | 2
+Nature Chemical Biology | https://www.nature.com/nchembio.rss | chem | journal | 2
+Communications Chemistry | https://www.nature.com/commschem.rss | chem | journal | 1
+Phys.org Chemistry | https://phys.org/rss-feed/chemistry-news/ | chem
+ScienceDaily Chemistry | https://www.sciencedaily.com/rss/matter_energy/chemistry.xml | chem
+Nature Chemistry | https://www.nature.com/nchem.rss | chem | journal | 2
+Nature Synthesis | https://www.nature.com/natsynth.rss | chem | journal | 2
+Nature Reviews Chemistry | https://www.nature.com/natrevchem.rss | chem | journal | 3
+# [disabled: 404/403/SSL] JACS | https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=jacsat | chem | journal
+# [disabled: 404/403/SSL] ACS Central Science | https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=acscii | chem | journal
+Angewandte Chemie | https://onlinelibrary.wiley.com/feed/15213773/most-recent | chem | journal | 2
+# [disabled: 404/403/SSL] Chemical Science (RSC) | https://feeds.rsc.org/rss/sc | chem | journal
+# [disabled: 404/403/SSL] Chemical Communications (RSC) | https://feeds.rsc.org/rss/cc | chem | journal
+arXiv physics.chem-ph | https://rss.arxiv.org/rss/physics.chem-ph | chem | preprint
+
+# ---------- MATERIALS & NANO (advanced materials etc.) ----------
+Communications Materials | https://www.nature.com/commsmat.rss | materials | journal | 1
+Nature Electronics | https://www.nature.com/natelectron.rss | materials | journal | 2
+Phys.org Nanotech | https://phys.org/rss-feed/nanotech-news/ | materials
+ScienceDaily Materials Science | https://www.sciencedaily.com/rss/matter_energy/materials_science.xml | materials
+ScienceDaily Nanotechnology | https://www.sciencedaily.com/rss/matter_energy/nanotechnology.xml | materials
+Advanced Science News | https://www.advancedsciencenews.com/feed/ | materials
+Nature Materials | https://www.nature.com/nmat.rss | materials | journal | 2
+Nature Nanotechnology | https://www.nature.com/nnano.rss | materials | journal | 2
+Nature Reviews Materials | https://www.nature.com/natrevmats.rss | materials | journal | 3
+Advanced Materials | https://onlinelibrary.wiley.com/feed/15214095/most-recent | materials | journal | 2
+Advanced Functional Materials | https://onlinelibrary.wiley.com/feed/16163028/most-recent | materials | journal | 2
+Advanced Energy Materials | https://onlinelibrary.wiley.com/feed/16146840/most-recent | energy | journal | 2
+Advanced Electronic Materials | https://onlinelibrary.wiley.com/feed/2199160X/most-recent | materials | journal | 1
+Advanced Optical Materials | https://onlinelibrary.wiley.com/feed/21951071/most-recent | materials | journal | 1
+Advanced Science | https://onlinelibrary.wiley.com/feed/21983844/most-recent | materials | journal | 2
+Small | https://onlinelibrary.wiley.com/feed/16136829/most-recent | materials | journal | 1
+# [disabled: 404/403/SSL] Nano Letters | https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=nalefd | materials | journal
+# [disabled: 404/403/SSL] ACS Nano | https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=ancac3 | materials | journal
+# [disabled: 404/403/SSL] Chemistry of Materials | https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=cmatex | materials | journal
+# [disabled: 404/403/SSL] ACS Applied Materials & Interfaces | https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=aamick | materials | journal
+# [disabled: 404/403/SSL] J. Materials Chemistry A | https://feeds.rsc.org/rss/ta | materials | journal
+# [disabled: 404/403/SSL] Nanoscale | https://feeds.rsc.org/rss/nr | materials | journal
+# [disabled: 404/403/SSL] Materials Horizons | https://feeds.rsc.org/rss/mh | materials | journal
+
+# ---------- BIOLOGY & GENETICS ----------
+Phys.org Biology | https://phys.org/rss-feed/biology-news/ | bio
+ScienceDaily Plants & Animals | https://www.sciencedaily.com/rss/plants_animals.xml | bio
+Nature Genetics | https://www.nature.com/ng.rss | bio | journal | 2
+Nature Biotechnology | https://www.nature.com/nbt.rss | bio | journal | 2
+Nature Methods | https://www.nature.com/nmeth.rss | bio | journal | 2
+Nature Cell Biology | https://www.nature.com/ncb.rss | bio | journal | 2
+Nature Ecology & Evolution | https://www.nature.com/natecolevol.rss | bio | journal | 2
+Nature Microbiology | https://www.nature.com/nmicrobiol.rss | bio | journal | 2
+Nature Structural & Mol. Biology | https://www.nature.com/nsmb.rss | bio | journal | 2
+Cell | https://www.cell.com/cell/current.rss | bio | journal | 3
+PLOS Biology | https://journals.plos.org/plosbiology/feed/atom | bio | journal | 2
+PLOS Genetics | https://journals.plos.org/plosgenetics/feed/atom | bio | journal | 1
+eLife | https://elifesciences.org/rss/recent.xml | bio | journal | 2
+bioRxiv (all) | https://connect.biorxiv.org/biorxiv_xml.php?subject=all | bio | preprint
+bioRxiv Genomics | https://connect.biorxiv.org/biorxiv_xml.php?subject=genomics | bio | preprint
+bioRxiv Evolution | https://connect.biorxiv.org/biorxiv_xml.php?subject=evolutionary_biology | bio | preprint
+bioRxiv Biophysics | https://connect.biorxiv.org/biorxiv_xml.php?subject=biophysics | bio | preprint
+bioRxiv Bioengineering | https://connect.biorxiv.org/biorxiv_xml.php?subject=bioengineering | bio | preprint
+arXiv q-bio | https://rss.arxiv.org/rss/q-bio | bio | preprint
+
+# ---------- NEUROSCIENCE ----------
+# [disabled: 404/403/SSL] Medical Xpress Neuroscience | https://medicalxpress.com/rss-feed/neuroscience-news/ | neuro
+ScienceDaily Mind & Brain | https://www.sciencedaily.com/rss/mind_brain.xml | neuro
+Nature Neuroscience | https://www.nature.com/neuro.rss | neuro | journal | 2
+bioRxiv Neuroscience | https://connect.biorxiv.org/biorxiv_xml.php?subject=neuroscience | neuro | preprint
+arXiv q-bio.NC | https://rss.arxiv.org/rss/q-bio.NC | neuro | preprint
+
+# ---------- MEDICINE & HEALTH ----------
+Medical Xpress | https://medicalxpress.com/rss-feed/ | med
+ScienceDaily Health | https://www.sciencedaily.com/rss/health_medicine.xml | med
+STAT News | https://www.statnews.com/feed/ | med
+WHO News | https://www.who.int/rss-feeds/news-english.xml | med
+Nature Medicine | https://www.nature.com/nm.rss | med | journal | 2
+Science Translational Medicine | https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=stm | med | journal | 2
+NEJM | https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss | med | journal | 3
+The Lancet | https://www.thelancet.com/rssfeed/lancet_current.xml | med | journal | 3
+
+# ---------- EARTH SCIENCE ----------
+Phys.org Earth | https://phys.org/rss-feed/earth-news/ | earth
+ScienceDaily Earth & Climate | https://www.sciencedaily.com/rss/earth_climate.xml | earth
+ScienceDaily Geology | https://www.sciencedaily.com/rss/earth_climate/geology.xml | earth
+ScienceDaily Earthquakes | https://www.sciencedaily.com/rss/earth_climate/earthquakes.xml | earth
+Eos (AGU) | https://eos.org/feed | earth
+Nature Geoscience | https://www.nature.com/ngeo.rss | earth | journal | 2
+Nature Reviews Earth & Environment | https://www.nature.com/natrevearthenviron.rss | earth | journal | 3
+Geophysical Research Letters | https://agupubs.onlinelibrary.wiley.com/feed/19448007/most-recent | earth | journal | 2
+arXiv physics.geo-ph | https://rss.arxiv.org/rss/physics.geo-ph | earth | preprint
+
+# ---------- CLIMATE, ENVIRONMENT & ENERGY ----------
+Communications Earth & Environment | https://www.nature.com/commsenv.rss | earth | journal | 1
+Nature Sustainability | https://www.nature.com/natsustain.rss | climate | journal | 2
+Carbon Brief | https://www.carbonbrief.org/feed/ | climate
+Yale E360 | https://e360.yale.edu/feed.xml | climate
+Mongabay | https://news.mongabay.com/feed/ | climate
+Nature Climate Change | https://www.nature.com/nclimate.rss | climate | journal | 2
+arXiv physics.ao-ph | https://rss.arxiv.org/rss/physics.ao-ph | climate | preprint
+Nature Energy | https://www.nature.com/nenergy.rss | energy | journal | 2
+# [disabled: 404/403/SSL] Energy & Environmental Science | https://feeds.rsc.org/rss/ee | energy | journal
+
+# ---------- ROBOTICS ----------
+IEEE Spectrum Robotics | https://spectrum.ieee.org/feeds/topic/robotics.rss | robot
+The Robot Report | https://www.therobotreport.com/feed/ | robot
+Robohub | https://robohub.org/feed/ | robot
+# [disabled: 404/403/SSL] MIT News Robotics | https://news.mit.edu/rss/topic/robotics | robot
+Tech Xplore Robotics | https://techxplore.com/rss-feed/robotics-news/ | robot
+ScienceDaily Robotics | https://www.sciencedaily.com/rss/computers_math/robotics.xml | robot
+Science Robotics | https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=scirobotics | robot | journal | 2
+arXiv cs.RO | https://rss.arxiv.org/rss/cs.RO | robot | preprint
+
+# ---------- AI & COMPUTING ----------
+MIT News AI | https://news.mit.edu/rss/topic/artificial-intelligence2 | ai
+MIT Technology Review | https://www.technologyreview.com/feed/ | ai
+Tech Xplore AI | https://techxplore.com/rss-feed/machine-learning-ai-news/ | ai
+ScienceDaily AI | https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml | ai
+Google Research Blog | https://research.google/blog/rss/ | ai
+Google DeepMind | https://deepmind.google/blog/rss.xml | ai
+OpenAI News | https://openai.com/news/rss.xml | ai
+Microsoft Research | https://www.microsoft.com/en-us/research/feed/ | ai
+NVIDIA Blog | https://blogs.nvidia.com/feed/ | ai
+Hugging Face Blog | https://huggingface.co/blog/feed.xml | ai
+BAIR Blog | https://bair.berkeley.edu/blog/feed.xml | ai
+The Gradient | https://thegradient.pub/rss/ | ai
+VentureBeat AI | https://venturebeat.com/category/ai/feed/ | ai
+IEEE Spectrum | https://spectrum.ieee.org/feeds/feed.rss | computing
+Nature Machine Intelligence | https://www.nature.com/natmachintell.rss | ai | journal | 2
+Nature Computational Science | https://www.nature.com/natcomputsci.rss | computing | journal | 2
+arXiv cs.AI | https://rss.arxiv.org/rss/cs.AI | ai | preprint
+arXiv cs.LG | https://rss.arxiv.org/rss/cs.LG | ai | preprint
+arXiv cs.CL (language) | https://rss.arxiv.org/rss/cs.CL | ai | preprint
+arXiv cs.CV (vision) | https://rss.arxiv.org/rss/cs.CV | ai | preprint
+arXiv stat.ML | https://rss.arxiv.org/rss/stat.ML | ai | preprint

@@ -13,60 +13,60 @@ except ImportError:
 
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "docs"; OUT.mkdir(exist_ok=True)
-KEEP_DAYS, RECENT_DAYS, PER_FEED, PER_PREPRINT = 60, 2, 60, 25
+KEEP_DAYS, RECENT_DAYS = 60, 2
+LIMIT = {"news": 40, "journal": 25, "preprint": 15}
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36", "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5", "Accept-Language": "en-US,en;q=0.9"}
-FEEDS = {
- "Nature": "https://www.nature.com/nature.rss",
- "Science": "https://www.science.org/rss/news_current.xml",
- "Science News": "https://www.sciencenews.org/feed",
- "Scientific American": "http://rss.sciam.com/ScientificAmerican-Global",
- "ScienceDaily": "https://www.sciencedaily.com/rss/top/science.xml",
- "Phys.org": "https://phys.org/rss-feed/",
- "Medical Xpress": "https://medicalxpress.com/rss-feed/",
- "Tech Xplore": "https://techxplore.com/rss-feed/",
- "NASA": "https://www.nasa.gov/news-release/feed/",
- "ESA": "https://www.esa.int/rssfeed/Our_Activities/Space_Science",
- "MIT News": "https://news.mit.edu/rss/research",
- "Quanta": "https://api.quantamagazine.org/feed/",
- "New Scientist": "https://www.newscientist.com/feed/home/",
- "Live Science": "https://www.livescience.com/feeds/all",
- "EurekAlert": "https://www.eurekalert.org/rss.xml",
- "Ars Technica": "https://feeds.arstechnica.com/arstechnica/science",
- "Guardian Science": "https://www.theguardian.com/science/rss",
- "BBC Science": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
- "NPR Science": "https://feeds.npr.org/1007/rss.xml",
- "NYT Science": "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml",
- "Wired Science": "https://www.wired.com/feed/category/science/latest/rss",
- "Popular Science": "https://www.popsci.com/feed/",
- "ScienceAlert": "https://www.sciencealert.com/feed",
- "The Conversation": "https://theconversation.com/us/science/articles.atom",
- "Space.com": "https://www.space.com/feeds/all",
- "arXiv AI": "https://rss.arxiv.org/rss/cs.AI",
- "arXiv ML": "https://rss.arxiv.org/rss/cs.LG",
- "arXiv Astro": "https://rss.arxiv.org/rss/astro-ph",
- "arXiv Quantum": "https://rss.arxiv.org/rss/quant-ph",
- "arXiv Bio": "https://rss.arxiv.org/rss/q-bio",
- "bioRxiv": "https://connect.biorxiv.org/biorxiv_xml.php?subject=all",
-}
+ALIAS = {"astro": "Astronomy & Cosmology", "space": "Space & Spaceflight", "particle": "Particle & Nuclear Physics",
+ "condensed": "Condensed Matter", "quantum": "Quantum", "physics": "Physics", "chem": "Chemistry", "materials": "Materials & Nano",
+ "bio": "Biology & Genetics", "neuro": "Neuroscience", "med": "Medicine & Health", "earth": "Earth Science",
+ "climate": "Climate & Environment", "energy": "Energy", "robot": "Robotics", "ai": "AI & Machine Learning",
+ "computing": "Computing", "math": "Math"}
+
+def load_sources():
+    f = ROOT / "sources.txt"
+    if not f.exists(): sys.exit("sources.txt not found next to science_pulse.py")
+    out = {}
+    for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"): continue
+        p = [x.strip() for x in line.split("|")]
+        if len(p) < 2 or not p[1].startswith("http"): print(f"  skipped sources.txt line {n}: {line[:60]}"); continue
+        kind = p[3].lower() if len(p) > 3 and p[3] else "news"
+        out[p[0]] = dict(url=p[1], field=ALIAS.get(p[2].lower(), "") if len(p) > 2 else "", kind=kind if kind in LIMIT else "news", tier=int(p[4]) if len(p) > 4 and p[4].isdigit() else 1)
+    return out
+SRC = load_sources()
 CATS = {
- "Space": "space nasa planet mars moon lunar galaxy telescope star black hole asteroid comet orbit rocket satellite cosmic universe exoplanet webb solar astronomers".split(),
- "AI & Computing": "ai artificial intelligence machine learning neural llm algorithm computing computer robot chip software language model".split(),
- "Physics": "physics particle quantum photon laser superconductor fusion relativity dark matter boson neutrino magnetic".split(),
- "Biology & Genetics": "gene genetic dna rna cell species evolution protein crispr genome bacteria virus fossil animal plant microbiome".split(),
- "Medicine & Health": "cancer disease patients clinical trial drug vaccine treatment therapy health heart diabetes infection obesity".split(),
- "Neuroscience": "brain neuron neural cognitive memory sleep consciousness".split(),
+ "Astronomy & Cosmology": "galaxy galaxies telescope star stars stellar cosmic cosmology universe exoplanet exoplanets webb hubble supernova pulsar nebula astronomers astrophysics redshift quasar".split(),
+ "Space & Spaceflight": "nasa spacex rocket launch satellite orbit orbiter lunar moon mars rover astronaut astronauts spacecraft mission esa artemis starship probe asteroid comet".split(),
+ "Particle & Nuclear Physics": "collider cern lhc boson higgs neutrino neutrinos quark quarks hadron hadrons muon nuclear proton protons neutron neutrons accelerator detector antimatter gluon".split(),
+ "Condensed Matter": "superconductor superconductors superconductivity superconducting topological lattice superfluid spintronics magnon skyrmion magnetism magnetic spin semiconductor crystal phonon moire insulator graphene".split(),
+ "Quantum": "quantum qubit qubits entanglement superposition photon photons teleportation".split(),
+ "Physics": "physics laser optics plasma relativity gravity fluid thermodynamics physicists".split(),
+ "Chemistry": "chemistry chemical chemists molecule molecules reaction catalyst synthesis compound solvent organic enzyme".split(),
+ "Materials & Nano": "material materials nanomaterial nanomaterials nanoparticle nanoparticles nanotechnology polymer alloy ceramic coating composite nanotube metamaterial perovskite".split(),
+ "Biology & Genetics": "gene genes genetic dna rna cell cells species evolution protein proteins crispr genome bacteria virus fossil animal animals plant plants microbiome".split(),
+ "Neuroscience": "brain neuron neurons cognitive memory sleep consciousness neuroscience".split(),
+ "Medicine & Health": "cancer disease patients clinical trial drug vaccine treatment therapy health heart diabetes infection obesity carcinoma tumor tumors diagnosis hospital".split(),
+ "Earth Science": "earthquake earthquakes volcano geology tectonic seismic mantle crust mineral glacier sediment".split(),
  "Climate & Environment": "climate warming carbon emissions ocean ice sea ecosystem biodiversity pollution wildfire drought".split(),
- "Chemistry & Materials": "chemistry molecule material polymer catalyst battery graphene compound synthesis crystal".split(),
- "Earth Science": "earthquake volcano geology tectonic glacier atmosphere weather storm mineral".split(),
- "Energy": "energy solar battery nuclear fusion hydrogen grid renewable wind fuel".split(),
- "Math": "mathematics theorem proof prime equation conjecture".split(),
+ "Energy": "energy solar battery batteries hydrogen grid renewable wind fuel fusion".split(),
+ "Robotics": "robot robots robotic robotics humanoid drone drones autonomous actuator exoskeleton gripper".split(),
+ "AI & Machine Learning": "ai artificial intelligence llm llms gpt chatbot neural transformer".split(),
+ "Computing": "computing computer chip processor software algorithm algorithms cybersecurity".split(),
+ "Math": "mathematics mathematician theorem proof prime equation conjecture".split(),
 }
 POS = set("breakthrough discover discovery cure novel promising improve success unlock record first better advance solves".split())
 NEG = set("threat risk crisis decline danger warning harm death loss extinct fail collapse worst shrink disease outbreak".split())
 STOP = set("""a about above after again all also an and any are as at be because been before being between both but by can could did do does down during each few for from further had has have having he her here his how i if in into is it its just more most my no nor not now of off on once only or other our out over own same she should so some such than that the their them then there these they this those through to too under until up very was we were what when where which while who why will with would you your new study scientists researchers found finds show shows say says reveals may one two first using used use via based research science news year years time people world way get make made like says could university according story led generated team scientists study published journal press release today findings results work among called many million billion per percent including around however often even much also found help helps may might new latest report reports reported suggests suggest part ago""".split())
 
 import html as _html
-BOILER = [r"ScienceAlert stories are written.*?subscribe here\.?", r"The post .*? appeared first on .*", r"Continue reading.*", r"Read more.*", r"Don.t miss a story.*", r"Sign up for .*newsletter.*"]
+BOILER = [r"arXiv:\S+\s+Announce Type:\s*\S+\s+Abstract:\s*", r"[^.;]{0,90}Published online: \d{1,2} \w+ \d{4};?\s*(?:doi:\S+)?", r"\bdoi:\S+", r"[^.]{0,80}, EarlyView\.?",
+ r"^\s*by [A-Z][^.]{0,220}?(?=\s(?:Background|Abstract|Introduction|Objective|Purpose|Methods|Summary)\b)", r"ScienceAlert stories are written.*?subscribe here\.?", r"The post .*? appeared first on .*", r"Continue reading.*", r"Read more.*", r"Don.t miss a story.*", r"Sign up for .*newsletter.*"]
+GENERIC = set("""model models data systems system present investigate introduce introduces recent existing known exact structure structures across remains number field theory observations observation constraints coupled functional advanced scientific results effect effects role analysis approach method methods demonstrate demonstrates propose proposed novel paper article studies high low large small several different important recently current various main key given general provide provides well using order terms case cases fundamental physical performance properties""".split())
+STOP |= set("doi online authors december november january february march april may june july august september october published abstract announce type arxiv cross replace earlyview background methods conclusions objective".split())
+
+def outlet(s): return s.split()[0].lower()
+
 def clean(s):
     s = _html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
     for b in BOILER: s = re.sub(b, " ", s, flags=re.I | re.S)
@@ -77,13 +77,13 @@ def toks(text):
     w = words(text); return set(w) | {f"{a} {b}" for a, b in zip(w, w[1:])}
 
 def get_feed(item):
-    src, url = item; err = "unknown"
-    for _ in range(2):
+    src, cfg = item; url = cfg["url"]; err = "unknown"
+    for i in range(2):
         try:
-            r = requests.get(url, timeout=20, headers=UA); r.raise_for_status()
+            r = requests.get(url, timeout=30, headers=UA if i == 0 else {"User-Agent": "Mozilla/5.0", "Accept": "*/*"}); r.raise_for_status()
             f = feedparser.parse(r.content); out = []
-            kind = "preprint" if src.startswith(("arXiv", "bioRxiv")) else "news"
-            for e in f.entries[:PER_PREPRINT if kind == "preprint" else PER_FEED]:
+            kind = cfg["kind"]
+            for e in f.entries[:LIMIT[kind]]:
                 t = clean(e.get("title"))
                 if not t or not e.get("link"): continue
                 p = e.get("published_parsed") or e.get("updated_parsed")
@@ -93,61 +93,48 @@ def get_feed(item):
                     if e.get(k) and e[k][0].get("url"): img = e[k][0]["url"]; break
                 if not img and e.get("enclosures") and "image" in e.enclosures[0].get("type", ""): img = e.enclosures[0].get("href", "")
                 out.append(dict(id=hashlib.md5(e.link.encode()).hexdigest()[:12], title=t, url=e.link, source=src,
-                                kind=kind, date=d.isoformat(), summary=clean(e.get("summary"))[:420], img=img))
+                                kind=kind, date=d.isoformat(), summary=clean(e.get("summary"))[:420 if kind == "news" else 700], img=img))
             return src, out, len(out)
         except requests.HTTPError as ex: err = f"HTTP {ex.response.status_code}"
         except Exception as ex: err = f"{type(ex).__name__}"
     return src, [], f"error: {err}"
 
+PHRASE = {"machine learning": "AI & Machine Learning", "neural network": "AI & Machine Learning", "language model": "AI & Machine Learning", "deep learning": "AI & Machine Learning",
+ "black hole": "Astronomy & Cosmology", "dark matter": "Astronomy & Cosmology", "gravitational wave": "Astronomy & Cosmology", "quantum comput": "Quantum",
+ "clinical trial": "Medicine & Health", "climate change": "Climate & Environment", "sea level": "Climate & Environment", "solar cell": "Energy", "stem cell": "Biology & Genetics"}
+
 def categorize(a):
     low = a["title"].lower(); text = set(re.findall(r"[a-z]+", low + " " + a["summary"].lower()))
     sc = {c: sum(2 if w in low else 1 for w in ws if w in text) for c, ws in CATS.items()}
-    if a["source"] in ("NASA", "ESA", "Space.com", "arXiv Astro"): sc["Space"] += 3
-    if a["source"] in ("arXiv AI", "arXiv ML", "Tech Xplore"): sc["AI & Computing"] += 2
-    if a["source"] in ("arXiv Quantum",): sc["Physics"] += 3
-    if a["source"] in ("arXiv Bio", "bioRxiv"): sc["Biology & Genetics"] += 2
-    if a["source"] == "Medical Xpress": sc["Medicine & Health"] += 2
+    full = low + " " + a["summary"].lower()
+    for ph, c in PHRASE.items():
+        if ph in full: sc[c] += 3
+    hint = SRC.get(a["source"], {}).get("field")
+    if hint: sc[hint] += 4
     b = max(sc, key=sc.get); return b if sc[b] else "General Science"
 
 def tone(a):
     w = set(words(a["title"] + " " + a["summary"])); s = len(w & POS) - len(w & NEG)
     return "positive" if s > 0 else "negative" if s < 0 else "neutral"
 
-def main(open_browser=True):
-    now = dt.datetime.now(dt.timezone.utc)
-    hf = OUT / "history.json"
-    hist = {a["id"]: a for a in json.loads(hf.read_text(encoding="utf-8"))} if hf.exists() else {}
-    for a in hist.values(): a["title"] = clean(a["title"]); a["summary"] = clean(a["summary"])
-    status = {}
-    print(f"Fetching {len(FEEDS)} feeds in parallel (usually 20-60 seconds)...", flush=True)
-    with ThreadPoolExecutor(10) as ex:
-        for src, items, st in ex.map(get_feed, FEEDS.items()):
-            status[src] = st
-            print(f"  {'OK  ' if isinstance(st, int) else 'FAIL'} {src}: {st}", flush=True)
-            for a in items:
-                if a["id"] not in hist: a["first_seen"] = now.isoformat(); hist[a["id"]] = a
-    cutoff = (now - dt.timedelta(days=KEEP_DAYS)).isoformat()
-    arts = sorted((a for a in hist.values() if a["date"] >= cutoff), key=lambda a: a["date"], reverse=True)
-    uniq, seen = [], []
-    for a in arts:
-        k = a["title"].lower()
-        if any(difflib.SequenceMatcher(None, k, s).ratio() > .9 for s in seen[:300]): continue
-        seen.append(k); uniq.append(a)
-    arts = uniq; T = {}
-    for a in arts:
-        a["category"] = categorize(a); a["tone"] = tone(a)
-        T[a["id"]] = toks(a["title"] + " " + a["title"] + " " + a["summary"])
-    rc = (now - dt.timedelta(days=RECENT_DAYS)).isoformat()
-    recent = [a for a in arts if a["date"] >= rc]; base = [a for a in arts if a["date"] < rc]
-    df_r, df_b, srcs, rel = Counter(), Counter(), defaultdict(set), defaultdict(Counter)
+WIN = {"news": 2, "journal": 7, "preprint": 5}
+TIERW = {1: 1.0, 2: 1.25, 3: 1.6}
+ER = re.compile(r"\b(?:[A-Z][a-z]+(?:\s[A-Z][a-z]+)+|[A-Z]{2,}[a-z]*)\b")
+
+def analyze(kind, arts, T, now):
+    """Rank one stream (news / journal / preprint) on its own terms."""
+    pool = [a for a in arts if a["kind"] == kind]
+    rc = (now - dt.timedelta(days=WIN[kind])).isoformat()
+    recent = [a for a in pool if a["date"] >= rc]; base = [a for a in pool if a["date"] < rc]
+    fam = outlet if kind == "news" else (lambda x: x)
+    df_r, df_b, srcs = Counter(), Counter(), defaultdict(set)
     for a in recent:
-        ts = T[a["id"]]
-        for t in ts: df_r[t] += 1; srcs[t].add(a["source"])
+        for t in T[a["id"]]: df_r[t] += 1; srcs[t].add(fam(a["source"]))
     for a in base:
         for t in T[a["id"]]: df_b[t] += 1
     nr, nb = max(len(recent), 1), max(len(base), 1); kws = []
     for t, c in df_r.items():
-        if c < 3 or len(srcs[t]) < 2: continue
+        if c < 3 or len(srcs[t]) < 2 or all(w in GENERIC for w in t.split()): continue
         ratio = ((c + 1) / nr) / ((df_b[t] + 1) / nb)
         kws.append(dict(term=t, count=c, sources=len(srcs[t]), trend=round(ratio, 2),
                         score=round(c * math.log(1 + len(srcs[t])) * (2 if " " in t else 1) * min(ratio, 5), 2)))
@@ -158,56 +145,106 @@ def main(open_browser=True):
         if len(top) >= 40: break
     days = [(now - dt.timedelta(days=i)).date().isoformat() for i in range(13, -1, -1)]
     for k in top:
-        sp = Counter(); rl = Counter()
-        for a in arts:
+        sp, rl = Counter(), Counter()
+        for a in pool:
             if k["term"] in T[a["id"]]:
                 if a["date"][:10] in days: sp[a["date"][:10]] += 1
-                if a["date"] >= rc: rl.update(t for t in T[a["id"]] if " " not in t and t not in k["term"].split())
-        k["spark"] = [sp[d] for d in days]
-        k["related"] = [t for t, _ in rl.most_common(4)]
+                if a["date"] >= rc: rl.update(t for t in T[a["id"]] if " " not in t and t not in k["term"].split() and t not in GENERIC)
+        k["spark"] = [sp[d] for d in days]; k["related"] = [t for t, _ in rl.most_common(4)]
     ts_ = {k["term"]: k["score"] for k in kws[:300]}
-    for a in arts:
+    for a in pool:
         age = (now - dt.datetime.fromisoformat(a["date"])).total_seconds() / 86400
-        a["heat"] = round(sum(ts_.get(t, 0) for t in T[a["id"]]) * math.exp(-age / 3), 1)
-    # cross-source stories
-    stories, used = [], set()
-    rt = [(a, {w for w in words(a["title"])}) for a in recent]
-    for i, (a, wa) in enumerate(rt):
-        if a["id"] in used: continue
-        grp = [a]
-        for b, wb in rt[i + 1:]:
-            if b["id"] in used or b["source"] in {g["source"] for g in grp}: continue
-            if len(wa & wb) >= 2 and len(wa & wb) / max(len(wa | wb), 1) >= .25: grp.append(b)
-        if len({g["source"] for g in grp}) >= 2:
-            used |= {g["id"] for g in grp}
-            stories.append(dict(title=a["title"], n=len(grp), items=[g["id"] for g in grp]))
-    stories.sort(key=lambda s: -s["n"])
-    ents = Counter(); ER = re.compile(r"\b(?:[A-Z][a-z]+(?:\s[A-Z][a-z]+)+|[A-Z]{2,}[a-z]*)\b"); bad = {s.lower() for s in FEEDS}
-    for a in recent:
-        for e in set(ER.findall(a["title"] + ". " + a["summary"])):
-            if e.lower() not in bad and e.lower() not in STOP and e not in ("The", "NASA News"): ents[e] += 1
+        raw = sum(ts_.get(t, 0) for t in T[a["id"]]) / math.sqrt(max(len(T[a["id"]]), 1))
+        if kind == "news": h = raw * math.exp(-age / 3)
+        elif kind == "journal": h = raw * TIERW.get(a["tier"], 1) * math.exp(-age / 10)
+        else: h = raw * (1 + .3 * (a["xl"] - 1)) * math.exp(-age / 4)
+        a["heat"] = round(h, 1)
+    stories, used, ents = [], set(), Counter()
+    if kind == "news":
+        rt = [(a, set(words(a["title"]))) for a in recent]
+        for i, (a, wa) in enumerate(rt):
+            if a["id"] in used: continue
+            grp = [a]
+            for b, wb in rt[i + 1:]:
+                if b["id"] in used or outlet(b["source"]) in {outlet(g["source"]) for g in grp}: continue
+                if len(wa & wb) >= 3 and len(wa & wb) / max(len(wa | wb), 1) >= .3: grp.append(b)
+            if len({outlet(g["source"]) for g in grp}) >= 2:
+                used |= {g["id"] for g in grp}
+                stories.append(dict(title=a["title"], n=len(grp), items=[g["id"] for g in grp]))
+                for g in grp: g["heat"] = round(g["heat"] * (1 + .25 * (len(grp) - 1)), 1)
+        stories.sort(key=lambda x: -x["n"]); bad = {x.lower() for x in SRC}
+        for a in recent:
+            for e in set(ER.findall(a["title"] + ". " + a["summary"])):
+                if e.lower() not in bad and e.lower() not in STOP and e not in ("The", "NASA News"): ents[e] += 1
+    ranked = sorted(recent, key=lambda x: -x["heat"]); brief = {}
+    for a in ranked: brief.setdefault(a["category"], a["id"])
     cat_day = defaultdict(Counter)
-    for a in arts: cat_day[a["category"]][a["date"][:10]] += 1
-    brief = {}
-    for a in sorted(recent, key=lambda x: -x["heat"]):
-        brief.setdefault(a["category"], a["id"])
+    for a in pool: cat_day[a["category"]][a["date"][:10]] += 1
+    return dict(keywords=top, stories=stories[:12], entities=[[e, c] for e, c in ents.most_common(20) if c >= 3],
+                brief=brief, top=[a["id"] for a in ranked[:10]], n=len(pool), recent=len(recent),
+                active=Counter(a["source"] for a in recent).most_common(15),
+                by_day=dict(sorted(Counter(a["date"][:10] for a in pool).items())), cat_day={c: dict(v) for c, v in cat_day.items()})
+
+def main(open_browser=True):
+    now = dt.datetime.now(dt.timezone.utc)
+    hf = OUT / "history.json"
+    hist = {a["id"]: a for a in json.loads(hf.read_text(encoding="utf-8"))} if hf.exists() else {}
+    for a in hist.values():
+        a["title"] = clean(a["title"]); a["summary"] = clean(a["summary"]); a.setdefault("srcs", [a["source"]])
+    status = {}
+    print(f"Fetching {len(SRC)} sources in parallel (usually 30-90 seconds)...", flush=True)
+    with ThreadPoolExecutor(16) as ex:
+        for src, items, st in ex.map(get_feed, SRC.items()):
+            status[src] = st
+            print(f"  {'OK  ' if isinstance(st, int) else 'FAIL'} {src}: {st}", flush=True)
+            for a in items:
+                h = hist.get(a["id"])
+                if h is None: a["first_seen"] = now.isoformat(); a["srcs"] = [src]; hist[a["id"]] = a
+                elif src not in h["srcs"]: h["srcs"].append(src)
+    cutoff = (now - dt.timedelta(days=KEEP_DAYS)).isoformat()
+    arts = sorted((a for a in hist.values() if a["date"] >= cutoff), key=lambda a: a["date"], reverse=True)
+    uniq, seen = [], []
+    for a in arts:
+        k = a["title"].lower()
+        if any(difflib.SequenceMatcher(None, k, x).ratio() > .9 for x in seen[:300]): continue
+        seen.append(k); uniq.append(a)
+    arts = uniq; T = {}
+    for a in arts:
+        a["category"] = categorize(a); a["tone"] = tone(a)
+        a["tier"] = SRC.get(a["source"], {}).get("tier", 1); a["xl"] = len(set(a.get("srcs", [])))
+        T[a["id"]] = toks(a["title"] + " " + a["title"] + " " + a["summary"])
+    streams = {k: analyze(k, arts, T, now) for k in LIMIT}
+    keep = []
+    for k, lim in (("news", 1500), ("journal", 1500), ("preprint", 1000)):
+        keep += [a for a in arts if a["kind"] == k][:lim]
     ss = defaultdict(list)
     for a in arts: ss[a["source"]].append(a["heat"])
-    data = dict(generated=now.isoformat(), days=days, feed_status=status, total=len(arts), recent=len(recent),
-                keywords=top, stories=stories[:12], entities=[[e, c] for e, c in ents.most_common(20) if c >= 3],
-                brief=brief, sources={s: dict(n=len(h), heat=round(sum(h) / len(h), 1)) for s, h in ss.items()},
-                articles=arts[:1800], by_day=dict(sorted(Counter(a["date"][:10] for a in arts).items())),
-                cat_day={c: dict(v) for c, v in cat_day.items()})
-    hf.write_text(encoding="utf-8", data=json.dumps([{k: v for k, v in a.items() if k not in ("category", "heat", "tone")} for a in hist.values() if a["date"] >= cutoff]))
+    data = dict(generated=now.isoformat(), win=WIN, feed_status=status, src_kind={n: v["kind"] for n, v in SRC.items()},
+                total=len(arts), streams=streams, sources={x: dict(n=len(h), heat=round(sum(h) / len(h), 1)) for x, h in ss.items()},
+                articles=[{k: v for k, v in a.items() if k != "srcs"} for a in keep])
+    hf.write_text(json.dumps([{k: v for k, v in a.items() if k not in ("category", "heat", "tone", "tier", "xl")} for a in hist.values() if a["date"] >= cutoff]), encoding="utf-8")
     (OUT / "data.json").write_text(json.dumps(data), encoding="utf-8")
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     (OUT / "index.html").write_text(tpl.replace("__DATA__", json.dumps(data).replace("</", "<\\/")), encoding="utf-8")
     ok = sum(isinstance(v, int) for v in status.values())
-    print(f"Done: {len(arts)} articles, {ok}/{len(FEEDS)} feeds OK -> {OUT/'index.html'}")
+    counts = ", ".join(k + " " + str(v["n"]) for k, v in streams.items())
+    print("Done: " + str(len(arts)) + " items (" + counts + "), " + str(ok) + "/" + str(len(SRC)) + " feeds OK -> " + str(OUT / "index.html"))
     if ok == 0: print("WARNING: no feed could be fetched. Check your internet connection / firewall / VPN.")
     if open_browser:
         try: os.startfile(str(OUT / "index.html"))
         except AttributeError: webbrowser.open((OUT / "index.html").as_uri())
+
+def check():
+    import time; t0 = time.time(); bad = []
+    print(f"Testing {len(SRC)} sources...", flush=True)
+    with ThreadPoolExecutor(16) as ex:
+        for src, items, st in ex.map(get_feed, SRC.items()):
+            good = isinstance(st, int) and st > 0
+            if not good: bad.append((src, st))
+            print(f"  {'OK  ' if good else 'FAIL'} {src}: {st}", flush=True)
+    print(f"\n{len(SRC) - len(bad)} OK / {len(bad)} failed in {time.time() - t0:.0f}s")
+    for b in bad: print("  FAILED:", b[0], "->", b[1])
+    print("(arXiv feeds are empty on weekends - that is normal.)")
 
 def schedule():
     py, me = sys.executable, str(pathlib.Path(__file__).resolve())
@@ -230,10 +267,11 @@ def serve(port=8000, hours=3):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--serve", action="store_true")
-    ap.add_argument("--schedule", action="store_true"); ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--schedule", action="store_true"); ap.add_argument("--quiet", action="store_true"); ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     try:
         print("Science Pulse starting...", flush=True)
+        if a.check: check(); sys.exit(0)
         if a.schedule: schedule()
         main(open_browser=not a.quiet and not a.serve)
         if a.serve: serve()
