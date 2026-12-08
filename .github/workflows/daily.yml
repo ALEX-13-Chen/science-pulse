@@ -1,6 +1,6 @@
 name: Science Pulse
 on:
-  schedule: [{cron: "0 */6 * * *"}]
+  schedule: [{cron: "27 */6 * * *"}]
   workflow_dispatch:
 permissions:
   contents: write
